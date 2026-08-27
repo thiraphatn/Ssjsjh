@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#05091d">
+<meta name="description" content="Space Defender: เกมยิงมอนสเตอร์อวกาศเพื่อการเรียนรู้วิทยาศาสตร์">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="assets/icon.svg">
+<title>Space Defender: Cosmic Science</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header class="topbar">
+    <div class="brand">🚀 <span>SPACE DEFENDER</span></div>
+    <div class="currency">🪙 <b id="coins">0</b></div>
+  </header>
+
+  <main>
+    <section id="home" class="screen active">
+      <div class="hero">
+        <div class="stars"></div>
+        <p class="eyebrow">COSMIC SCIENCE ARCADE</p>
+        <h1>ปกป้องกาแล็กซี<br><span>ด้วยความรู้วิทยาศาสตร์</span></h1>
+        <p>ยิงวัตถุท้องฟ้าก่อนมันผ่านเส้นป้องกัน เรียนรู้ข้อมูลจริงหลังทำลายครบ 3 ตัว</p>
+        <button class="primary big" data-action="levels">▶ เริ่มภารกิจ</button>
+      </div>
+      <div class="home-grid">
+        <button class="menu-card" data-action="encyclopedia">🌌<b>สารานุกรม</b><small>ดูข้อมูลวัตถุอวกาศ</small></button>
+        <button class="menu-card" data-action="shop">🛒<b>ร้านสกินยาน</b><small>ซื้อด้วยเหรียญ</small></button>
+        <button class="menu-card" data-action="howto">❔<b>วิธีเล่น</b><small>กติกาและสกิล</small></button>
+      </div>
+      <div class="pwa-note">📱 รองรับ PWA — เพิ่มเกมไว้ที่หน้าจอมือถือได้</div>
+    </section>
+
+    <section id="levels" class="screen">
+      <div class="section-head"><button class="back" data-action="home">‹</button><div><p class="eyebrow">MISSION SELECT</p><h2>เลือกด่าน</h2></div></div>
+      <div id="levelGrid" class="level-grid"></div>
+    </section>
+
+    <section id="game" class="screen game-screen">
+      <div class="hud">
+        <div>❤️ <b id="hp">5</b></div>
+        <div>⏱️ <b id="timer">60</b></div>
+        <div>☄️ <b id="kills">0</b>/<b id="goal">6</b></div>
+        <button id="pauseBtn" class="icon-btn">Ⅱ</button>
+      </div>
+      <div class="game-area" id="gameArea">
+        <div class="nebula"></div>
+        <div class="danger-line"><span>⚠ เขตป้องกัน</span></div>
+        <div id="entities"></div>
+        <div id="player" class="player-ship">🚀</div>
+        <div class="controls">
+          <button id="leftBtn">◀</button><button id="fireBtn">● ยิง</button><button id="rightBtn">▶</button>
+        </div>
+      </div>
+      <div class="game-help">เลื่อนยานด้วย ◀ ▶ หรือปัดซ้าย/ขวา • ยิงด้วยปุ่ม “ยิง”</div>
+    </section>
+
+    <section id="shop" class="screen">
+      <div class="section-head"><button class="back" data-action="home">‹</button><div><p class="eyebrow">HANGAR</p><h2>ร้านสกินยาน</h2></div></div>
+      <div class="shop-balance">🪙 เหรียญของคุณ: <b id="shopCoins">0</b></div>
+      <div id="skinGrid" class="card-grid"></div>
+    </section>
+
+    <section id="encyclopedia" class="screen">
+      <div class="section-head"><button class="back" data-action="home">‹</button><div><p class="eyebrow">COSMIC DATABASE</p><h2>สารานุกรมอวกาศ</h2></div></div>
+      <div id="encyGrid" class="card-grid"></div>
+    </section>
+
+    <section id="howto" class="screen">
+      <div class="section-head"><button class="back" data-action="home">‹</button><div><p class="eyebrow">MISSION BRIEF</p><h2>วิธีเล่น</h2></div></div>
+      <div class="info-panel">
+        <h3>🎯 เป้าหมาย</h3><p>ยานขยับได้เฉพาะซ้าย–ขวา ยิงมอนสเตอร์อวกาศก่อนมันข้ามเส้นป้องกัน หากข้ามเส้นจะเสีย ❤️ 1 หน่วย</p>
+        <h3>🧠 ระบบเรียนรู้</h3><p>เมื่อกำจัดมอนสเตอร์ครบทุก 3 ตัว เกมจะหยุดชั่วคราวและเปิดข้อมูลของวัตถุที่เพิ่งพบ กด “เล่นต่อ” เพื่อกลับสู่ภารกิจ</p>
+        <h3>🪙 รางวัล</h3><ul><li>ด่าน 1: ครบ 6 ตัว = 10 เหรียญ</li><li>ด่าน 2: ครบ 9 ตัว = 20 เหรียญ</li><li>ด่าน 3: ครบ 12 ตัว = 35 เหรียญ</li><li>ด่าน 4: ครบ 15 ตัว = 45 เหรียญ</li></ul>
+        <h3>👾 สกิลมอนสเตอร์</h3><p>วัตถุแต่ละชนิดมีพฤติกรรมตามธีมทางวิทยาศาสตร์ เช่น เร่งความเร็ว, แตกตัว, หน่วงการยิง หรือสร้างเกราะ</p>
+      </div>
+    </section>
+  </main>
+
+  <div id="modal" class="modal hidden">
+    <div class="modal-card">
+      <button id="modalClose" class="modal-x">×</button>
+      <div id="modalContent"></div>
+      <button id="modalContinue" class="primary">▶ เล่นต่อ</button>
+    </div>
+  </div>
+  <div id="toast" class="toast"></div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

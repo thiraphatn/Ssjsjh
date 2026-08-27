@@ -1,0 +1,11 @@
+{
+  "name":"Space Defender: Cosmic Science",
+  "short_name":"Space Defender",
+  "description":"เกมยิงมอนสเตอร์อวกาศพร้อมสารานุกรมวิทยาศาสตร์",
+  "start_url":"./",
+  "display":"standalone",
+  "orientation":"portrait",
+  "background_color":"#030615",
+  "theme_color":"#05091d",
+  "icons":[{"src":"assets/icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}
